@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visitor Check-In &amp; Photo Upload</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="4" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="M21 15l-5-5L5 21" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">Visitor Photo Wall</h1>
+            <p class="brand-subtitle">Share a moment — watch it appear live on the display</p>
+          </div>
+        </div>
+
+        <a href="/display.html" target="_blank" rel="noopener" class="neu-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="14" rx="2" />
+            <path d="M8 21h8M12 18v3" />
+          </svg>
+          Open TV Display
+        </a>
+      </header>
+
+      <section class="neu-card main-card">
+        <form id="uploadForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="visitorName">Your Name *</label>
+              <input
+                id="visitorName"
+                name="name"
+                type="text"
+                class="neu-input"
+                placeholder="e.g. Aarav Sharma"
+                minlength="2"
+                maxlength="60"
+                required
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="visitorPasscode">
+                Visitor Code or Email
+                <span class="field-hint">(optional, for returning visits)</span>
+              </label>
+              <input
+                id="visitorPasscode"
+                name="passcode"
+                type="text"
+                class="neu-input"
+                placeholder="e.g. 4821 or aarav@email.com"
+                maxlength="40"
+              />
+            </div>
+          </div>
+
+          <div id="returningBanner" class="neu-inset returning-banner hidden">
+            <div class="returning-info">
+              <span class="returning-badge" id="returningTitle">Welcome back!</span>
+              <span class="returning-meta" id="returningMeta"></span>
+            </div>
+            <button type="button" id="revokeBtn" class="neu-btn neu-btn-danger">
+              Remove my previous photos
+            </button>
+          </div>
+
+          <div id="dropzone" class="neu-inset dropzone" role="button" tabindex="0" aria-label="Select or drop photos">
+            <input
+              id="photoInput"
+              type="file"
+              name="photos"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              multiple
+              hidden
+            />
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <p class="dropzone-title">Drop your photos here, or click to browse</p>
+            <p class="dropzone-sub" id="limitsHint">JPEG, PNG, WebP, or GIF • Up to 5 photos, 5 MB each</p>
+          </div>
+
+          <div id="previewGrid" class="preview-grid" aria-live="polite"></div>
+
+          <label class="neu-inset consent-box" for="consentCheckbox">
+            <input id="consentCheckbox" type="checkbox" name="consent" required />
+            <span class="neu-check" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
+            <span class="consent-text">
+              <strong>Public Display Consent:</strong> I confirm I have permission to share these photos and consent to displaying them alongside my name on the public Smart TV slideshow.
+            </span>
+          </label>
+
+          <div class="actions-row">
+            <span id="selectionSummary" class="field-hint">No photos selected yet</span>
+            <button type="submit" id="submitBtn" class="neu-btn neu-btn-primary">
+              Upload &amp; Play on Display
+            </button>
+          </div>
+
+          <div id="statusBanner" class="status-banner hidden" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+
+    <script src="/js/upload.js"></script>
+  </body>
+</html>
