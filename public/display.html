@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart TV Slideshow — Visitor Photo Wall</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/display.css" />
+  </head>
+  <body>
+    <div class="tv-shell">
+      <header class="tv-hud">
+        <div class="tv-pill">
+          <span id="liveDot" class="live-dot"></span>
+          <span id="connectionLabel">Live Display Connected</span>
+          <span id="queueBadge" style="color: var(--tv-muted); font-weight: 500;"></span>
+        </div>
+
+        <div class="tv-controls">
+          <a href="/" class="tv-btn">Upload Photos</a>
+          <button type="button" id="nextBtn" class="tv-btn">Next</button>
+          <button type="button" id="fullscreenBtn" class="tv-btn">Fullscreen</button>
+        </div>
+      </header>
+
+      <main class="tv-stage" id="tvStage">
+        <div id="layerA" class="slide-layer"></div>
+        <div id="layerB" class="slide-layer"></div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="14" rx="2" />
+              <path d="M8 21h8M12 18v3" />
+            </svg>
+          </div>
+          <h2>Waiting for Visitor Photos</h2>
+          <p>
+            Open the check-in page on any phone or computer to upload a photo. It will appear here automatically.
+          </p>
+        </div>
+
+        <div id="captionBar" class="caption-bar hidden">
+          <div class="caption-card">
+            <h2 class="caption-name" id="captionName"></h2>
+            <p class="caption-meta" id="captionMeta"></p>
+          </div>
+          <div class="tv-pill" id="slideCounter">1 / 1</div>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </main>
+
+      <div id="tvToast" class="tv-toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="/js/display.js"></script>
+  </body>
+</html>
