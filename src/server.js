@@ -2,6 +2,7 @@ const express = require('express');
 const config = require('./config');
 const store = require('./store');
 const sse = require('./sse');
+const { createApiRouter } = require('./routes/api');
 
 function createApp() {
   const app = express();
@@ -25,6 +26,8 @@ function createApp() {
       slideDurationMs: config.slideDurationMs,
     });
   });
+
+  app.use('/api', createApiRouter());
 
   app.get('/api/slideshow/stream', (req, res) => {
     res.setHeader('Content-Type', 'text/event-stream');
