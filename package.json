@@ -1,0 +1,24 @@
+{
+  "name": "visitor-photo-slideshow",
+  "version": "1.0.0",
+  "description": "A neumorphic visitor photo upload and real-time smart TV slideshow application.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "slideshow",
+    "visitor-kiosk",
+    "neumorphism",
+    "express",
+    "sse"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}

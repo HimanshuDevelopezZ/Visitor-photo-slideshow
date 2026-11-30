@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Runtime uploads and local database
+uploads/
+data/
+*.db
+*.sqlite
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
